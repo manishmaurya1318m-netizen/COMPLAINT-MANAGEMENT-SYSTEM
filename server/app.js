@@ -6,8 +6,12 @@ import jwt from 'jsonwebtoken';
 import { User, Complaint } from './models.js';
 
 const app = express();
-app.use(cors({ origin: 'http://localhost:5173' }));
+// Frontend ka address: local mein localhost, deploy ke baad CLIENT_URL (aakhir mein / nahi)
+app.use(cors({ origin: process.env.CLIENT_URL || 'http://localhost:5173' }));
 app.use(express.json());
+
+// Browser mein seedha backend kholne par yeh dikhega
+app.get('/', (req, res) => res.send('Complaint API chal rahi hai'));
 
 // Login ke baad user ko token dete hain
 const loginResponse = (user) => ({
