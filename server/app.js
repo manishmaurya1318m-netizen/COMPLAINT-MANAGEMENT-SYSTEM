@@ -7,7 +7,9 @@ import { User, Complaint } from './models.js';
 
 const app = express();
 // Frontend ka address: local mein localhost, deploy ke baad CLIENT_URL (aakhir mein / nahi)
-app.use(cors({ origin: process.env.CLIENT_URL || 'http://localhost:5173' }));
+app.use(cors({
+  origin: [process.env.CLIENT_URL, 'https://complaintme.netlify.app', 'http://localhost:5173'].filter(Boolean),
+}));
 app.use(express.json());
 
 // Browser mein seedha backend kholne par yeh dikhega
